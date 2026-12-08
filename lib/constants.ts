@@ -64,7 +64,7 @@ export const WHY_CHOOSE = [
   },
 ];
 
-// Main product collections — used on the Products page
+// Main product collections, used on the Products page
 export const PRODUCT_COLLECTIONS = [
   {
     id: "rapid-glow",
@@ -153,13 +153,13 @@ export const PRODUCT_COLLECTIONS = [
   },
 ];
 
-// Clean website categories — used on the homepage ServicesSection
+// Clean website categories, used on the homepage ServicesSection
 export const PRODUCT_CATEGORIES = [
   {
     id: "glow-collections",
     title: "Glow Collections",
     description:
-      "Rapid Glow, Pink Glow, Marina Gold, Miranda Glow, and Evert Glow — our signature glow-focused skincare ranges.",
+      "Rapid Glow, Pink Glow, Marina Gold, Miranda Glow, and Evert Glow: our signature glow-focused skincare ranges.",
     cta: "View Glow Collections",
     image: "/rapid-glow.webp",
   },

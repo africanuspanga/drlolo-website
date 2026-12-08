@@ -19,6 +19,7 @@ export function HeroSection() {
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
   return (
+    <>
     <section
       ref={ref}
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#2d6933]"
@@ -40,7 +41,8 @@ export function HeroSection() {
             fetchPriority="high"
           />
         </div>
-        <div className="absolute inset-0 bg-[#2d6933]/70" />
+        {/* Readable on the left, crisp photo on the right */}
+        <div className="absolute inset-0 bg-[#1f4a24]/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#1f4a24]/95 lg:via-[#1f4a24]/75 lg:via-45% lg:to-transparent lg:to-85%" />
         {/* Soft light sweep */}
         <div className="hero-light-sweep absolute inset-0 pointer-events-none" aria-hidden />
       </motion.div>
@@ -125,7 +127,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
-            className="relative z-30 mb-8"
+            className="relative z-30 mb-5"
           >
             <HeroSearch />
           </motion.div>
@@ -135,7 +137,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap gap-4 mb-10"
+            className="flex flex-wrap gap-3 mb-8"
           >
             <Link
               href={WHATSAPP_LINK}
@@ -158,27 +160,11 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-sm text-white/60 mb-12"
+            className="text-sm text-white/70"
           >
-            Available in Kariakoo, Dar es Salaam — Mafia & Jangwani Street
+            Available in Kariakoo, Dar es Salaam: Mafia & Jangwani Street
           </motion.p>
 
-          {/* Stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="flex flex-wrap gap-8"
-          >
-            {STATS.map((stat) => (
-              <div key={stat.label}>
-                <div className="text-2xl font-bold text-[#c9a24d]">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-white/70">{stat.label}</div>
-              </div>
-            ))}
-          </motion.div>
         </div>
       </motion.div>
 
@@ -187,7 +173,7 @@ export function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 hidden sm:block"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}
@@ -200,5 +186,18 @@ export function HeroSection() {
         </motion.div>
       </motion.div>
     </section>
+
+    {/* Stats strip, moved out of the hero to keep it uncluttered */}
+    <div className="bg-[#1f4a24] border-t border-[#c9a24d]/20">
+      <div className="mx-auto grid max-w-7xl grid-cols-3 divide-x divide-white/10 px-4 py-5 sm:px-6 lg:px-8">
+        {STATS.map((stat) => (
+          <div key={stat.label} className="px-2 text-center">
+            <div className="text-lg font-bold text-[#c9a24d] sm:text-2xl">{stat.value}</div>
+            <div className="text-xs text-white/70 sm:text-sm">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+    </>
   );
 }

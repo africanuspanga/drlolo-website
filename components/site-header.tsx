@@ -55,7 +55,9 @@ export function SiteHeader() {
                 alt={COMPANY_NAME}
                 width={240}
                 height={72}
-                className="h-14 w-auto md:h-16"
+                className={`h-14 w-auto md:h-16 transition-[filter] duration-300 ${
+                  bgSolid ? "" : "brightness-0 invert"
+                }`}
                 preload
               />
             </Link>
@@ -70,10 +72,10 @@ export function SiteHeader() {
                     pathname === item.href
                       ? bgSolid
                         ? "text-white bg-[#2d6933]"
-                        : "text-[#c9a24d] bg-white/10"
+                        : "text-white bg-white/15"
                       : bgSolid
                         ? "text-[#2d6933] hover:text-white hover:bg-[#2d6933]"
-                        : "text-[#c9a24d]/80 hover:text-[#c9a24d] hover:bg-white/10"
+                        : "text-white/90 hover:text-white hover:bg-white/10"
                   }`}
                 >
                   {item.label}

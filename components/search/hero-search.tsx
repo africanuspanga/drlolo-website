@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { IconSearch, IconPlus, IconX, IconArrowRight } from "@tabler/icons-react";
-import { buildSearchIndex, searchProducts, SEARCH_SUGGESTIONS } from "@/lib/search";
+import { buildSearchIndex, searchProducts } from "@/lib/search";
 import { getAdminProducts } from "@/lib/admin-storage";
 import { useCart } from "@/lib/cart-context";
 
@@ -74,7 +74,7 @@ export function HeroSearch() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          placeholder="Search products, e.g. Rapid Glow serum"
+          placeholder="Search products…"
           aria-label="Search products"
           role="combobox"
           aria-expanded={showPanel}
@@ -104,24 +104,6 @@ export function HeroSearch() {
           Search
         </button>
       </form>
-
-      {/* Quick suggestions */}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {SEARCH_SUGGESTIONS.map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => {
-              setQuery(s);
-              setOpen(true);
-              setActive(-1);
-            }}
-            className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs text-white/90 transition-colors hover:bg-white/20"
-          >
-            {s}
-          </button>
-        ))}
-      </div>
 
       {showPanel && (
         <div className="absolute left-0 right-0 top-[3.75rem] z-40 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5">
