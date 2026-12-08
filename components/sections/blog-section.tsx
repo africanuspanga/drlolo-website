@@ -22,7 +22,7 @@ const BLOGS: BlogItem[] = [
     title: "5 Simple Skincare Tips for Glowing Skin",
     excerpt:
       "Discover easy daily habits that can help your skin look brighter and healthier. From drinking water to using the right serum.",
-    image: "/About us section-homepage.jpeg",
+    image: "/about-home.webp",
     readTime: "3 min read",
     date: "May 10, 2026",
     content: `
@@ -51,7 +51,7 @@ Dr Lolo Cosmetics has many products that can help you build a simple but effecti
     title: "How to Build Your Perfect Glow Routine",
     excerpt:
       "Learn how to combine Dr Lolo products for the best results. A step-by-step guide to morning and evening skincare.",
-    image: "/Get you glow section.jpeg",
+    image: "/get-your-glow.webp",
     readTime: "3 min read",
     date: "May 5, 2026",
     content: `
@@ -81,7 +81,7 @@ Remember, consistency is key. Stick to your routine and your skin will thank you
     title: "Why Natural Ingredients Matter in Skincare",
     excerpt:
       "Understanding what goes into your beauty products. Why Dr Lolo Cosmetics chooses quality ingredients for every collection.",
-    image: "/WhatsApp Image 2026-05-13 at 18.39.31 (1).jpeg",
+    image: "/blog-skincare.webp",
     readTime: "3 min read",
     date: "April 28, 2026",
     content: `

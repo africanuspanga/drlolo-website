@@ -3,6 +3,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { ContactHero } from "@/components/contact/contact-hero";
 import { ContactVisual } from "@/components/contact/contact-visual";
+import { CareersSection } from "@/components/contact/careers-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { CTASection } from "@/components/sections/cta-section";
 import type { Metadata } from "next";
@@ -32,6 +33,7 @@ export default function ContactPage() {
       <main className="flex-1">
         <ContactHero />
         <ContactVisual />
+        <CareersSection />
         <ContactSection />
         <CTASection />
       </main>

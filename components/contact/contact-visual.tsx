@@ -21,7 +21,7 @@ export function ContactVisual() {
           >
             <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
               <Image
-                src="/Contact page.jpeg"
+                src="/contact-page.webp"
                 alt="Dr Lolo Cosmetics products"
                 fill
                 className="object-cover"
@@ -124,7 +124,10 @@ export function ContactVisual() {
                 <div>
                   <p className="font-semibold text-[#1f4a24]">Email Us</p>
                   <p className="text-sm text-[#5a7a5e]">
-                    Send us an email at info@drlolo.com
+                    Send us an email at{" "}
+                    <a href="mailto:ritajonathan55@icloud.com" className="font-medium text-[#2d6933] hover:underline">
+                      ritajonathan55@icloud.com
+                    </a>
                   </p>
                 </div>
               </div>

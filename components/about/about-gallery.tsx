@@ -6,17 +6,17 @@ import { motion, useInView } from "framer-motion";
 
 const IMAGES = [
   {
-    src: "/about pagee.jpeg",
+    src: "/about-us-2.webp",
     alt: "Rapid Glow product collection",
     label: "Rapid Glow Collection",
   },
   {
-    src: "/abooot us page.jpeg",
+    src: "/contact-page.webp",
     alt: "Marina Glow Gold whitening cream",
     label: "Marina Glow Gold",
   },
   {
-    src: "/About us page.jpeg",
+    src: "/about-us-1.webp",
     alt: "Miranda Glow product line",
     label: "Miranda Glow Collection",
   },

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { WHATSAPP_LINK } from "@/lib/constants";
 import { STATS } from "@/lib/constants";
+import { HeroSearch } from "@/components/search/hero-search";
 
 export function HeroSection() {
   const ref = useRef<HTMLDivElement>(null);
@@ -27,42 +28,37 @@ export function HeroSection() {
         style={{ y: backgroundY }}
         className="absolute inset-0 z-0"
       >
-        <Image
-          src="/HERO-BG.png"
-          alt="Hero background"
-          fill
-          className="object-cover"
-          priority
-        />
+        {/* Slow cinematic zoom & pan (CSS only, GPU-accelerated) */}
+        <div className="absolute inset-0 hero-kenburns">
+          <Image
+            src="/hero-bg.webp"
+            alt="Dr Lolo Rapid Glow skincare products"
+            fill
+            sizes="100vw"
+            className="object-cover"
+            preload
+            fetchPriority="high"
+          />
+        </div>
         <div className="absolute inset-0 bg-[#2d6933]/70" />
+        {/* Soft light sweep */}
+        <div className="hero-light-sweep absolute inset-0 pointer-events-none" aria-hidden />
       </motion.div>
 
       {/* Rotating rings */}
       <div className="absolute right-[-10%] top-1/2 -translate-y-1/2 hidden lg:block z-10">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
+        <div className="absolute inset-0 flex items-center justify-center spin-slow" style={{ animationDuration: "60s" }}>
           <div className="h-[800px] w-[800px] rounded-full border border-[#c9a24d]/20" />
-        </motion.div>
-        <motion.div
-          animate={{ rotate: -360 }}
-          transition={{ duration: 50, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center spin-slow-reverse" style={{ animationDuration: "50s" }}>
           <div className="h-[600px] w-[600px] rounded-full border border-[#c9a24d]/30" />
-        </motion.div>
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-0 flex items-center justify-center"
-        >
+        </div>
+        <div className="absolute inset-0 flex items-center justify-center spin-slow" style={{ animationDuration: "30s" }}>
           <div className="h-[400px] w-[400px] rounded-full border border-[#c9a24d]/20" />
-        </motion.div>
+        </div>
         <div className="relative flex h-[200px] w-[200px] items-center justify-center">
           <Image
-            src="/Dr Lolo Logo.png"
+            src="/dr-lolo-logo.webp"
             alt="Dr Lolo Cosmetics"
             width={120}
             height={120}
@@ -74,7 +70,7 @@ export function HeroSection() {
       {/* Content */}
       <motion.div
         style={{ opacity: contentOpacity }}
-        className="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-32"
+        className="relative z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-32"
       >
         <div className="max-w-2xl">
           {/* Eyebrow */}
@@ -123,6 +119,16 @@ export function HeroSection() {
           >
             Dr Lolo Cosmetics offers skincare and glow products for customers who want to look radiant, confident, and beautifully cared for.
           </motion.p>
+
+          {/* Search */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="relative z-30 mb-8"
+          >
+            <HeroSearch />
+          </motion.div>
 
           {/* CTAs */}
           <motion.div

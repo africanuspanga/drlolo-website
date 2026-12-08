@@ -23,7 +23,7 @@ export function SiteFooter() {
       {/* Watermark logo */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
         <Image
-          src="/Dr Lolo Logo.png"
+          src="/dr-lolo-logo.webp"
           alt=""
           width={800}
           height={240}
@@ -37,7 +37,7 @@ export function SiteFooter() {
           <div className="space-y-4">
             <div className="inline-flex items-center justify-center rounded-full bg-white p-3 shadow-lg">
               <Image
-                src="/Dr Lolo Logo.png"
+                src="/dr-lolo-logo.webp"
                 alt={COMPANY_NAME}
                 width={200}
                 height={60}

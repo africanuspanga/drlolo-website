@@ -35,7 +35,7 @@ export function FloatingWhatsApp() {
         <span className="absolute inset-0 rounded-full bg-[#25D366] opacity-30 animate-ping" />
         <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg overflow-hidden">
           <Image
-            src="/whatsapp.png"
+            src="/whatsapp.webp"
             alt="WhatsApp"
             fill
             className="object-cover"

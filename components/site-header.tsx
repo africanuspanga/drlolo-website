@@ -51,12 +51,12 @@ export function SiteHeader() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2">
               <Image
-                src="/Dr Lolo Logo.png"
+                src="/dr-lolo-logo.webp"
                 alt={COMPANY_NAME}
                 width={240}
                 height={72}
                 className="h-14 w-auto md:h-16"
-                priority
+                preload
               />
             </Link>
 
@@ -129,7 +129,7 @@ export function SiteHeader() {
             >
               <div className="flex items-center justify-between p-6 border-b border-[#c9a24d]/20">
                 <Image
-                  src="/Dr Lolo Logo.png"
+                  src="/dr-lolo-logo.webp"
                   alt={COMPANY_NAME}
                   width={200}
                   height={60}

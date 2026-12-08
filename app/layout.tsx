@@ -99,9 +99,9 @@ export const metadata: Metadata = {
     canonical: "https://www.drlolocosmetics.com",
   },
   icons: {
-    icon: "/Dr Lolo Favicon.png",
-    shortcut: "/Dr Lolo Favicon.png",
-    apple: "/Dr Lolo Favicon.png",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
 };
 

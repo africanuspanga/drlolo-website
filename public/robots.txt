@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.drlolocosmetics.com/sitemap.xml
+# AI-readable site summary: https://www.drlolocosmetics.com/llms.txt

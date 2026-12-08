@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
@@ -8,6 +8,8 @@ import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { PRODUCT_COLLECTIONS, PRODUCT_CATEGORIES, FEATURED_PRODUCTS, WHATSAPP_LINK } from "@/lib/constants";
 import { useCart } from "@/lib/cart-context";
 import { getAdminProducts, type AdminProduct } from "@/lib/admin-storage";
+import { buildSearchIndex, searchProducts } from "@/lib/search";
+import { ProductsSearchBar, ProductsSearchResults } from "@/components/products/products-search";
 
 export function ProductsList() {
   const ref = useRef<HTMLDivElement>(null);
@@ -15,9 +17,31 @@ export function ProductsList() {
   const { addItem } = useCart();
   const [adminProducts, setAdminProducts] = useState<AdminProduct[]>([]);
 
+  const [query, setQuery] = useState("");
+
   useEffect(() => {
     setAdminProducts(getAdminProducts());
+    // Support links like /products?q=serum (used by the homepage search)
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) {
+      setQuery(q);
+      requestAnimationFrame(() =>
+        document.getElementById("product-search")?.scrollIntoView({ behavior: "smooth", block: "start" })
+      );
+    }
   }, []);
+
+  const searchIndex = useMemo(() => buildSearchIndex(adminProducts), [adminProducts]);
+  const results = useMemo(() => searchProducts(searchIndex, query), [searchIndex, query]);
+  const isSearching = query.trim().length > 0;
+
+  const updateQuery = (q: string) => {
+    setQuery(q);
+    const url = new URL(window.location.href);
+    if (q.trim()) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    window.history.replaceState(window.history.state, "", url);
+  };
 
   const allProducts = FEATURED_PRODUCTS.map((p) => ({
     ...p,
@@ -27,7 +51,12 @@ export function ProductsList() {
   return (
     <section ref={ref} className="py-20 lg:py-28 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="product-search" className="scroll-mt-28">
+          <ProductsSearchBar query={query} onChange={updateQuery} resultCount={results.length} />
+        </div>
+
         {/* Intro */}
+        {!isSearching && (
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -45,7 +74,12 @@ export function ProductsList() {
             directly on WhatsApp to confirm stock, prices, and current offers.
           </p>
         </motion.div>
+        )}
 
+        {isSearching ? (
+          <ProductsSearchResults results={results} query={query} onClear={() => updateQuery("")} />
+        ) : (
+          <>
         {/* Collections */}
         <div className="space-y-20">
           {PRODUCT_COLLECTIONS.map((collection, i) => (
@@ -236,7 +270,7 @@ export function ProductsList() {
                 >
                   <div className="relative h-56 overflow-hidden bg-white border-b border-gray-50">
                     <Image
-                      src={product.image || "/Dr Lolo Logo.png"}
+                      src={product.image || "/dr-lolo-logo.webp"}
                       alt={product.name}
                       fill
                       className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
@@ -266,7 +300,7 @@ export function ProductsList() {
                         onClick={() =>
                           addItem({
                             name: product.name,
-                            image: product.image || "/Dr Lolo Logo.png",
+                            image: product.image || "/dr-lolo-logo.webp",
                             description: product.description,
                           })
                         }
@@ -281,6 +315,9 @@ export function ProductsList() {
               ))}
             </div>
           </motion.div>
+        )}
+
+          </>
         )}
 
         {/* Disclaimer */}
